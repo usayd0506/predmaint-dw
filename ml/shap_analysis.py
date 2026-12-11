@@ -18,10 +18,33 @@ model = make_regressor('XGBoost')
 model.fit(train[FEATURES], train.rul_capped)
 explainer = shap.TreeExplainer(model)
 values = explainer(test[FEATURES])
-shap.summary_plot(values.values, test[FEATURES], show=False, max_display=18)
+shap.summary_plot(
+    values.values,
+    test[FEATURES],
+    show=False,
+    max_display=10,
+    plot_size=(9, 5)
+)
 out = Path(__file__).resolve().parent.parent / 'docs' / 'gold_results'
 out.mkdir(parents=True, exist_ok=True)
+fig = plt.gcf()
+fig.set_facecolor("#34251B")
+
+for ax in fig.axes:
+    ax.set_facecolor("#34251B")
+    ax.tick_params(colors="white")
+    ax.xaxis.label.set_color("white")
+    ax.yaxis.label.set_color("white")
+    ax.title.set_color("white")
+
 plt.tight_layout()
-plt.savefig(out / 'shap_summary.png', dpi=170, bbox_inches='tight')
+
+plt.savefig(
+    out / 'shap_summary.png',
+    dpi=300,
+    bbox_inches='tight',
+    facecolor=fig.get_facecolor()
+)
+
 plt.close()
 print('Saved:', out / 'shap_summary.png')

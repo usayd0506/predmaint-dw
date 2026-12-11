@@ -46,3 +46,19 @@ GROUP BY maintenance_type;
 GO
 
 
+SELECT
+    t.technician_id,
+    e.engine_uid,
+    f.work_order_id,
+    f.maintenance_type,
+    f.duration_hours,
+    f.maintenance_cost
+FROM mart.FactMaintenance f
+JOIN mart.DimTechnician t
+    ON f.technician_key = t.technician_key
+JOIN mart.DimEngine e
+    ON f.engine_key = e.engine_key
+ORDER BY t.technician_id; 
+
+
+

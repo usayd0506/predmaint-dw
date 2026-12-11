@@ -58,10 +58,7 @@ table DimEngine
 		mode: import
 		source =
 				let
-				    Source = Sql.Database(
-				        "USAYD-PC\SQLEXPRESS",
-				        "PredMaintDW"
-				    ),
+				    Source = Sql.Database("USAYD-PC\SQLEXPRESS", "PredMaintDW"),
 				    DimEngine = Source{[Schema="mart", Item="DimEngine"]}[Data],
 				    #"Changed column type" = Table.TransformColumnTypes(
 				        DimEngine,

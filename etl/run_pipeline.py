@@ -1,5 +1,3 @@
-"""One command, whole pipeline:  python -m etl.run_pipeline
-Each step is logged to ops.etl_log. Add steps as you build them."""
 import uuid
 from sqlalchemy import text
 from etl.config import ENGINE
